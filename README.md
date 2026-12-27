@@ -1,8 +1,10 @@
-# Foxytoux Installer
+# Foxytoux Installer (freeroot-plus)
+
+> Fork of [foxytouxxx/freeroot](https://github.com/foxytouxxx/freeroot) — proot Ubuntu for Termux, with git, wget, clang and more installed out of the box.
 
 ## Overview
 
-This shell script is designed to automate the installation of Foxytoux, a lightweight Ubuntu environment using Proot.
+This shell script is designed to automate the installation of Foxytoux, a lightweight Ubuntu environment using Proot. On first launch it also installs the core toolchain: `git`, `wget`, `clang`, `build-essential`, `python3`.
 
 ## Prerequisites
 
@@ -16,8 +18,8 @@ This shell script is designed to automate the installation of Foxytoux, a lightw
 1. Clone the repository:
 
     ```sh
-    git clone https://github.com/foxytouxxx/freeroot.git
-    cd freeroot
+    git clone https://github.com/vijaysanjeevi-0/freeroot-plus.git
+    cd freeroot-plus
     ```
 
 2. Run the installer script:

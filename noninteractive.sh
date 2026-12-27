@@ -78,6 +78,14 @@ display_gg() {
   echo -e "${WHITE}___________________________________________________${RESET_COLOR}"
 }
 
+if [ ! -e $ROOTFS_DIR/.tools ]; then
+  echo "Installing tools (git, wget, clang, build-essential, python3)..."
+  $ROOTFS_DIR/usr/local/bin/proot \
+    --rootfs="${ROOTFS_DIR}" -b /dev -b /sys -b /proc -b /etc/resolv.conf \
+    -- sh -c "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git wget clang build-essential python3" \
+    && touch $ROOTFS_DIR/.tools
+fi
+
 clear
 display_gg
 
