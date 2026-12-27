@@ -47,6 +47,8 @@ command -v direnv >/dev/null && eval "$(direnv hook bash)"
 [ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && source /usr/share/doc/fzf/examples/key-bindings.bash
 EOF
 
+grep -q ".bashrc" "$HOME/.profile" 2>/dev/null || echo '[ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"' >> "$HOME/.profile"
+
 tldr --update || true
 DEBIAN_FRONTEND=noninteractive apt full-upgrade -y && apt autoremove -y && apt autoclean
 
@@ -62,5 +64,7 @@ grep -q "CUSTOM_CLOUD_SETUP" /home/tmp/.bashrc || cat >> /home/tmp/.bashrc << 'E
 export PATH="$HOME/.local/bin:$PATH"
 login() { echo "[login] user: tmp  pass: 11111111"; /bin/login "$@"; }
 EOF
+
+grep -q ".bashrc" /home/tmp/.profile 2>/dev/null || echo '[ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"' >> /home/tmp/.profile
 
 echo "User 'tmp' ready — password: 11111111 (sudo: NOPASSWD)"
