@@ -41,7 +41,7 @@ alias x='exit'
 command -v batcat >/dev/null && alias cat='batcat'
 alias qemu-tcg='qemu-system-x86_64 -accel tcg -cpu max -nographic'
 alias update='apt update --fix-missing && apt full-upgrade -y && apt autoremove -y && apt autoclean'
-login() { echo "[login] user: tmp  pass: 11111111"; /bin/login "$@"; }
+login() { echo "[login] user: tmp  pass: 11111111"; su - tmp; }
 command -v zoxide >/dev/null && eval "$(zoxide init bash)"
 command -v direnv >/dev/null && eval "$(direnv hook bash)"
 [ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && source /usr/share/doc/fzf/examples/key-bindings.bash
@@ -62,7 +62,18 @@ fi
 grep -q "CUSTOM_CLOUD_SETUP" /home/tmp/.bashrc || cat >> /home/tmp/.bashrc << 'EOF'
 # CUSTOM_CLOUD_SETUP
 export PATH="$HOME/.local/bin:$PATH"
-login() { echo "[login] user: tmp  pass: 11111111"; /bin/login "$@"; }
+command -v eza >/dev/null && alias ls='eza --icons=auto' && alias ll='eza -la --git'
+alias rm='rm -i'
+alias mv='mv -i'
+alias cp='cp -i'
+alias c='clear'
+alias x='exit'
+command -v batcat >/dev/null && alias cat='batcat'
+alias update='sudo apt update --fix-missing && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt autoclean'
+login() { echo "[login] user: tmp  pass: 11111111"; su - tmp; }
+command -v zoxide >/dev/null && eval "$(zoxide init bash)"
+command -v direnv >/dev/null && eval "$(direnv hook bash)"
+[ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && source /usr/share/doc/fzf/examples/key-bindings.bash
 EOF
 
 grep -q ".bashrc" /home/tmp/.profile 2>/dev/null || echo '[ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"' >> /home/tmp/.profile
