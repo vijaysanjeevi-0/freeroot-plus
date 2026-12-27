@@ -77,10 +77,11 @@ display_gg() {
 }
 
 if [ ! -e $ROOTFS_DIR/.tools ]; then
-  echo "Installing tools (git, wget, clang, build-essential, python3)..."
+  echo "Installing tools..."
+  cp "$(dirname "$0")/tools.sh" $ROOTFS_DIR/tools.sh
   $ROOTFS_DIR/usr/local/bin/proot \
     --rootfs="${ROOTFS_DIR}" -b /dev -b /sys -b /proc -b /etc/resolv.conf \
-    -- sh -c "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git wget clang build-essential python3" \
+    -- bash /tools.sh \
     && touch $ROOTFS_DIR/.tools
 fi
 

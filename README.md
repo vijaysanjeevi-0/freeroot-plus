@@ -4,7 +4,7 @@
 
 ## Overview
 
-This shell script is designed to automate the installation of Foxytoux, a lightweight Ubuntu environment using Proot. On first launch it also installs the core toolchain: `git`, `wget`, `clang`, `build-essential`, `python3`.
+This shell script is designed to automate the installation of Foxytoux, a lightweight Ubuntu environment using Proot. On first launch it also installs a full toolchain (`tools.sh`): compilers (gcc, clang, rust, go), dev tools (git, gh, gdb, cmake), security tools (nmap, sqlmap, mitmproxy, netcat), editors/terminal (neovim, bat, fzf, eza, zoxide), languages (python3, nodejs, ruby, php), containers/vm (docker, podman, qemu), and more.
 
 ## Prerequisites
 
