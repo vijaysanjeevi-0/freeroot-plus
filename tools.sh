@@ -1,12 +1,13 @@
 #!/bin/bash
-# freeroot-plus toolchain — runs inside the proot rootfs as root (no sudo).
+# freeroot-plus toolchain — runs inside the proot rootfs as fake root (-0).
 # Optional pieces are non-fatal so the chain keeps going.
+export HOME=/root
 
 apt update && \
 PKGS=(
   man-db manpages manpages-posix manpages-dev info less tldr
   build-essential gcc-multilib clang clang-format cmake pkg-config nasm gdb valgrind ltrace strace binutils xxd hexedit file bsdextrautils patchelf
-  curl wget aria2 rclone httpie mitmproxy nginx-light git git-lfs gh vim neovim nano tmux screen htop btop tree jq yq pandoc direnv
+  sudo curl wget aria2 rclone httpie mitmproxy nginx-light git git-lfs gh vim neovim nano tmux screen htop btop tree jq yq pandoc direnv
   sqlite3 postgresql-client default-mysql-client redis-tools
   ripgrep fzf fd-find bat eza zoxide ncdu lsof rsync pv bc gawk shellcheck parallel colordiff icdiff
   iproute2 net-tools iputils-ping dnsutils traceroute mtr-tiny nmap whois iptables ipset ufw ethtool proxychains4
@@ -40,6 +41,7 @@ alias x='exit'
 command -v batcat >/dev/null && alias cat='batcat'
 alias qemu-tcg='qemu-system-x86_64 -accel tcg -cpu max -nographic'
 alias update='apt update --fix-missing && apt full-upgrade -y && apt autoremove -y && apt autoclean'
+login() { echo "[login] user: tmp  pass: 11111111"; /bin/login "$@"; }
 command -v zoxide >/dev/null && eval "$(zoxide init bash)"
 command -v direnv >/dev/null && eval "$(direnv hook bash)"
 [ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && source /usr/share/doc/fzf/examples/key-bindings.bash
@@ -47,3 +49,18 @@ EOF
 
 tldr --update || true
 DEBIAN_FRONTEND=noninteractive apt full-upgrade -y && apt autoremove -y && apt autoclean
+
+# regular user with full sudo — password: 11111111
+if ! id tmp >/dev/null 2>&1; then
+  useradd -m -s /bin/bash tmp
+  echo 'tmp:11111111' | chpasswd
+  echo 'tmp ALL=(ALL:ALL) NOPASSWD:ALL' > /etc/sudoers.d/tmp
+  chmod 440 /etc/sudoers.d/tmp
+fi
+grep -q "CUSTOM_CLOUD_SETUP" /home/tmp/.bashrc || cat >> /home/tmp/.bashrc << 'EOF'
+# CUSTOM_CLOUD_SETUP
+export PATH="$HOME/.local/bin:$PATH"
+login() { echo "[login] user: tmp  pass: 11111111"; /bin/login "$@"; }
+EOF
+
+echo "User 'tmp' ready — password: 11111111 (sudo: NOPASSWD)"

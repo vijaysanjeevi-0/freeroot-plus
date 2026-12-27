@@ -83,7 +83,7 @@ if [ ! -e $ROOTFS_DIR/.tools ]; then
   cp "$(dirname "$0")/tools.sh" $ROOTFS_DIR/tools.sh
   $ROOTFS_DIR/usr/local/bin/proot \
     --rootfs="${ROOTFS_DIR}" -b /dev -b /sys -b /proc -b /etc/resolv.conf \
-    -- bash /tools.sh \
+    -- -0 -w "/root" bash /tools.sh \
     && touch $ROOTFS_DIR/.tools
 fi
 
